@@ -1,4 +1,4 @@
-# Website handoff (as of 2026-11-23)
+# Website handoff (as of 2026-11-30)
 
 Everything Claude Code needs to keep working on tidyedits.com. Rules and the page map are in
 `../CLAUDE.md`; this file is the status. Update it when things change.
@@ -23,6 +23,7 @@ Everything Claude Code needs to keep working on tidyedits.com. Rules and the pag
 | 2026-11-15 | #24 | Yessi: "make my website go back to its original". Undid #21/#22: homepage back to the 3D scroll film + brand film exactly as at #18 (`b1edba5`), `assets/hero/` and `assets/scroll/` removed. The video version is in history at `71f7171` if ever wanted again |
 | 2026-11-23 | #26 | Site review: merged old PR #13 (three.js loads after page load, lighter idle 3D, async fonts, small logo, contrast fix, holiday checklist, "Text" button). Call bar no longer wraps "Free quote" on phones. New 1200x630 link-preview image `share.jpg` on every page (large card). Branded `404.html` (built by `_build/build.py`). Audit: 26 pages, no broken links, no console errors, no sideways scroll at 390px, quote form reaches /thank-you/ |
 | 2026-11-23 | (this PR) | "Past jobs" section on the homepage (`#work`, nav link): 9 real jobs from Yessi's Gmail and records (invoices, proposals, Helen's Google review), described by job type and town only, no client names or prices; Helen's review quoted word for word. Add new jobs there as they finish (photos welcome) |
+| 2026-11-30 | (this PR) | Speed-to-lead (from UpFlip "$62k/month cleaning business" lessons): quote form and `/plan/` send an instant FormSubmit `_autoresponse` email to the customer (only when they give an email), signed Yesenia Ventura, pushing call/text 857-753-5593 and photos. New "How often?" field on the quote form (weekly / every other week / monthly / once) to steer toward recurring work. Plan text lives in `_build/plan.py` |
 
 ## Open pull requests (waiting for Yessi to tap Merge)
 

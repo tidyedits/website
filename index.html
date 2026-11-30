@@ -855,6 +855,8 @@ footer.site { padding-block: var(--space-5) 120px; border-top: 1px solid var(--l
           <select id="q-type" name="property"><option>House</option><option>Apartment or condo</option><option>Multi-family building</option><option>Office or business</option><option>Short-term rental</option><option>Vacant property</option></select></div>
         <div class="field"><label for="q-service">Service</label>
           <select id="q-service" name="service"><option>Recurring cleaning</option><option>Deep clean</option><option>Move-in or move-out</option><option>Rental turnover</option><option>Pre-sale or listing prep</option><option>Common areas</option><option>Office cleaning</option><option>Another type of job</option></select></div>
+        <div class="field"><label for="q-often">How often?</label>
+          <select id="q-often" name="how_often"><option>Not sure yet</option><option>Every week</option><option>Every other week</option><option>Once a month</option><option>Just once</option></select></div>
         <div class="field"><label for="q-town">Town or neighborhood</label><input id="q-town" name="town" autocomplete="address-level2"></div>
         <div class="field"><label for="q-date">Preferred date</label><input id="q-date" name="date" type="date"></div>
         <div class="field full"><label for="q-ref">Referred by (optional)</label><input id="q-ref" name="referred_by" autocomplete="off" placeholder="Name of the client who sent you"></div>
@@ -883,6 +885,10 @@ footer.site { padding-block: var(--space-5) 120px; border-top: 1px solid var(--l
 // Quote form. Sends through FormSubmit to info@tidyedits.com; if that fails, opens the request as a pre-filled email instead.
 (function () {
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/info@tidyedits.com";
+  // Instant reply to the customer's email (FormSubmit _autoresponse). Fast replies win jobs.
+  function AUTO_REPLY(name) {
+    return "Hi " + name.split(" ")[0] + ", thank you for reaching out to Tidy Edits Cleaning Company. We got your request and will be in touch soon with your quote. Want it even faster? Call or text 857-753-5593 and we can go over it today. Photos of the space help us quote accurately, so feel free to text a few. We take on all types of cleaning jobs, big or small, one-time or recurring. Yesenia Ventura, Tidy Edits Cleaning Company, Milton, MA, tidyedits.com";
+  }
   var form = document.getElementById("quote-form");
   var msg = document.getElementById("form-msg");
   function show(text) { msg.textContent = text; msg.hidden = false; }
@@ -910,6 +916,7 @@ footer.site { padding-block: var(--space-5) 120px; border-top: 1px solid var(--l
     data.append("_subject", "New quote request from " + name + (ref ? ", referred by " + ref : "") + " (tidyedits.com)");
     data.append("_template", "table");
     data.append("_next", "https://tidyedits.com/thank-you/");
+    if (form.elements.email.value.trim()) data.append("_autoresponse", AUTO_REPLY(name));
     var btn = document.getElementById("q-submit");
     btn.disabled = true; btn.textContent = "Sending…";
     fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
