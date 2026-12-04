@@ -23,12 +23,15 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Figtree:wght@400;500;600&display=swap"></noscript>
 <style>
 /* Digital business card. Same tokens as the home page (neutrals only, see BRAND.md). */
+@font-face { font-family: "TE Georgia"; src: local("Georgia"); size-adjust: 104%; }
+@font-face { font-family: "TE Arial"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 101%; }
+@font-face { font-family: "TE Times"; src: local("Times New Roman"), local("Liberation Serif"), local("Times"); size-adjust: 114%; }
 :root {
   --linen: #faf6f0; --paper: #fffdf9; --oat: #f0e8dc; --ink: #1d1813; --muted: #6b5e51;
   --line: #e2d6c6; --walnut: #5e4433; --on-walnut: #fffdf9; --tan: #8f7049;
   --logo-filter: none; --qr: #1d1813;
-  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", "TE Georgia", "TE Times", Georgia, serif;
+  --body: "Figtree", "TE Arial", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

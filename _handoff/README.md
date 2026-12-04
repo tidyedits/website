@@ -1,4 +1,4 @@
-# Website handoff (as of 2026-11-30)
+# Website handoff (as of 2026-12-04)
 
 Everything Claude Code needs to keep working on tidyedits.com. Rules and the page map are in
 `../CLAUDE.md`; this file is the status. Update it when things change.
@@ -24,6 +24,7 @@ Everything Claude Code needs to keep working on tidyedits.com. Rules and the pag
 | 2026-11-23 | #26 | Site review: merged old PR #13 (three.js loads after page load, lighter idle 3D, async fonts, small logo, contrast fix, holiday checklist, "Text" button). Call bar no longer wraps "Free quote" on phones. New 1200x630 link-preview image `share.jpg` on every page (large card). Branded `404.html` (built by `_build/build.py`). Audit: 26 pages, no broken links, no console errors, no sideways scroll at 390px, quote form reaches /thank-you/ |
 | 2026-11-23 | (this PR) | "Past jobs" section on the homepage (`#work`, nav link): 9 real jobs from Yessi's Gmail and records (invoices, proposals, Helen's Google review), described by job type and town only, no client names or prices; Helen's review quoted word for word. Add new jobs there as they finish (photos welcome) |
 | 2026-11-30 | (this PR) | Speed-to-lead (from UpFlip "$62k/month cleaning business" lessons): quote form and `/plan/` send an instant FormSubmit `_autoresponse` email to the customer (only when they give an email), signed Yesenia Ventura, pushing call/text 857-753-5593 and photos. New "How often?" field on the quote form (weekly / every other week / monthly / once) to steer toward recurring work. Plan text lives in `_build/plan.py` |
+| 2026-12-04 | (this PR) | Booking-focused review. Hero trust line (5-star Google review link to Past jobs, free quotes, locally owned in Milton). "Text us photos" fast-quote box beside the form, a quote prompt after Past jobs, and a photos prompt on /thank-you/ (all prefilled SMS). Quote form: only name + phone required (labelled), inline field errors with focus, 10-digit phone check, date + referral tucked into an optional "Add a date or who referred you" panel (opens itself for `?ref=` links), date can't be in the past. Size-matched fallback fonts (TE Georgia / TE Times / TE Arial) stop text jumping when fonts load: subpage layout shift 0.108 to 0.001, Lighthouse 97 to 100. Film posters recompressed (312 KB to 234 KB). Crawl: 29 pages, no errors, no sideways scroll at 390px |
 
 ## Open pull requests (waiting for Yessi to tap Merge)
 
@@ -59,4 +60,5 @@ Everything Claude Code needs to keep working on tidyedits.com. Rules and the pag
 - The app preview pane freezes animations when it is hidden, so the scroll film looks stuck there. Test with headless Chrome over the DevTools protocol (Node 22+ has WebSocket built in): real phone emulation, live reduced-motion flips, and blocking the film URL.
 - Scroll film engine (2026-11-14 review against the 10k-websites skill + design skills): film fetched whole as a Blob, frame-rate independent easing, one seek in flight (uses `video.seeking`), loop rests off screen, reduced motion honored live both ways, poster carries the section if the film fails. On desktop the film sits on the right 74% with a solid text side so words pass contrast in light and dark.
 - Old Google favicon/snippet = not recrawled yet; the fix is Search Console "Request indexing", not code.
+- Font-swap layout shift: Lighthouse flags the section *below* the text that reflowed. Fix with `@font-face { src: local(...); size-adjust }` fallbacks (Bodoni Moda is ~14% wider than Times, ~4% wider than Georgia; Figtree ~1% wider than Arial), not by blocking fonts.
 - Yessi's short messages can change direction fast; act quickly, keep both versions, confirm live in one line.
